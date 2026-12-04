@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <!-- AfterFrame Cinematic Tile (Conforming to SONARA #070709 palette) -->
+  <rect width="32" height="32" rx="7" fill="#070709" />
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.25" stroke="rgba(255, 255, 255, 0.14)" stroke-width="1.5" />
+
+  <!-- Architectural Cinema Aperture A Mark (Derived directly from Editorial Wordmark) -->
+  <path d="M 6.5 25.5 L 13.4 7.5 L 18.6 7.5 L 25.5 25.5 L 21.6 25.5 L 19.5 20 L 12.5 20 L 10.4 25.5 Z" fill="#FFFFFF" />
+  <polygon points="14,16.5 18,16.5 16,11" fill="#070709" />
+  
+  <!-- Precision Film Frame-Line Indicator in Restrained Sky Blue -->
+  <rect x="15" y="14" width="2" height="6" rx="1" fill="#38BDF8" />
+</svg>

@@ -1,0 +1,527 @@
+/* ==========================================================================
+   Person Profile View Styles
+   Editorial Noir Aesthetic with responsive portrait layout & compact filmography
+   ========================================================================== */
+
+.person-profile-page {
+  padding-top: 6rem;
+  padding-bottom: 2rem;
+  min-height: auto;
+}
+
+.person-profile-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.person-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-xs, 4px);
+  background: transparent;
+  border: 1px solid transparent;
+  color: #94a3b8;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--transition-fast, 180ms ease), transform var(--transition-fast, 180ms ease);
+  line-height: 1;
+}
+
+.person-back-btn:hover {
+  background: transparent;
+  color: var(--accent-cyan);
+  transform: translateX(-3px);
+}
+
+.person-back-btn:hover .person-back-arrow {
+  transform: translateX(-2px);
+}
+
+.person-back-arrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  line-height: 1;
+  transition: transform var(--transition-fast, 180ms ease);
+}
+
+.person-back-btn:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+  color: #ffffff;
+}
+
+.person-back-btn:active {
+  color: var(--accent-cyan);
+  transform: translateX(-3px) translateY(1px);
+}
+
+/* ==========================================================================
+   Hero Profile Card
+   ========================================================================== */
+.person-hero-card {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2.5rem;
+  background: rgba(14, 16, 22, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-xl, 20px);
+  padding: 2.25rem;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  margin-bottom: 3.5rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  .person-hero-card {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 1.5rem;
+  }
+}
+
+.person-portrait-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.person-hero-avatar-frame {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-lg, 16px);
+  overflow: hidden;
+  background: #090a0f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.8),
+              0 0 20px rgba(56, 189, 248, 0.08);
+}
+
+.person-hero-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.person-details-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.person-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.person-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.person-full-name {
+  font-family: var(--font-display, sans-serif);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.15;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.person-dept-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full, 9999px);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Metadata Ribbon */
+.person-meta-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius-md, 12px);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.person-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.person-meta-item .meta-label {
+  font-family: var(--font-mono, monospace);
+  color: #71717a;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.person-meta-item .meta-val {
+  color: #e4e4e7;
+  font-weight: 500;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Biography */
+.person-biography-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.editorial-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-cyan, #38bdf8);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.person-bio-text {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #d4d4d8;
+  margin: 0;
+  white-space: pre-line;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.person-bio-toggle-btn {
+  background: none;
+  border: none;
+  color: #38bdf8;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  padding: 0.25rem 0;
+  transition: color 0.2s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.person-bio-toggle-btn:hover {
+  color: #7dd3fc;
+  text-decoration: underline;
+}
+
+.person-bio-empty {
+  font-size: 0.875rem;
+  color: #71717a;
+  font-style: italic;
+  -webkit-user-select: none;
+  user-select: none;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Filmography Section
+   ========================================================================== */
+.person-filmography-section {
+  width: 100%;
+}
+
+.filmography-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.filmography-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.filmography-title {
+  font-family: var(--font-display, sans-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.filmography-count-tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6875rem;
+  color: #a1a1aa;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full, 9999px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Role Tabs: Acting vs Crew */
+.filmography-role-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.role-tab-btn {
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full, 9999px);
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a1a1aa;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.role-tab-btn.is-active {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+/* Filter & Sort Bar */
+.filmography-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.media-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.media-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: rgba(18, 19, 23, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #a1a1aa;
+  cursor: pointer;
+  transition: all 180ms ease;
+  line-height: 1;
+}
+
+.media-tab-btn:hover,
+.media-tab-btn:focus-visible {
+  color: var(--accent-cyan);
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.06);
+  outline: none;
+}
+
+.media-tab-btn.is-active {
+  background: rgba(24, 26, 34, 0.9);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.2);
+  font-weight: 600;
+}
+
+.media-tab-btn.is-active:hover {
+  color: var(--accent-cyan);
+}
+
+/* Sort Dropdown */
+.filmography-sort-box {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.sort-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  color: #71717a;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.filmography-sort-select-wrap {
+  width: 14rem;
+}
+
+/* Filmography Grid */
+.filmography-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  align-items: start;
+  align-content: start;
+  height: auto;
+  min-height: 0;
+}
+
+@media (max-width: 1200px) {
+  .filmography-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .filmography-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .filmography-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+.filmography-card-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filmography-role-caption {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 0.2rem;
+  line-height: 1.3;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.filmography-empty-box {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: rgba(14, 16, 22, 0.4);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md, 12px);
+  color: #71717a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.filmography-load-more-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+/* Skeletons & Errors */
+.person-profile-skeleton {
+  width: 100%;
+}
+
+.person-header-skeleton {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2.5rem;
+  background: rgba(14, 16, 22, 0.5);
+  border-radius: var(--radius-xl, 20px);
+  padding: 2.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.person-avatar-skeleton {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius-lg, 16px);
+}
+
+.person-info-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.line-lg { height: 2.5rem; width: 60%; border-radius: 6px; }
+.line-sm { height: 1.25rem; width: 30%; border-radius: 4px; }
+.line-md { height: 2rem; width: 85%; border-radius: 8px; }
+.line-block { height: 8rem; width: 100%; border-radius: 8px; }
+
+.person-profile-error-box {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  background: rgba(14, 16, 22, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.person-profile-error-box .error-icon {
+  font-size: 2.5rem;
+}

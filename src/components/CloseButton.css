@@ -1,0 +1,177 @@
+/* ==========================================================================
+   AfterFrame — Global Close & Clear Button Interaction System
+   Consistent Sky-Blue Accent (#38bdf8), Subtle Rotation, Accessible Focus
+   ========================================================================== */
+
+.afterframe-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #a1a1aa;
+  cursor: pointer;
+  border-radius: var(--radius-full, 9999px);
+  padding: 0.45rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.afterframe-close-svg,
+.afterframe-close-icon {
+  display: block;
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.2s ease, color 0.2s ease;
+}
+
+.afterframe-close-btn:hover,
+.afterframe-close-btn:focus-visible {
+  color: var(--accent-cyan, #38bdf8);
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+  outline: none;
+  transform: scale(1.08) translateY(-1px);
+}
+
+.afterframe-close-btn:active {
+  transform: scale(0.95);
+}
+
+.afterframe-close-btn:hover .afterframe-close-svg,
+.afterframe-close-btn:focus-visible .afterframe-close-svg,
+.afterframe-close-btn:hover .afterframe-close-icon,
+.afterframe-close-btn:focus-visible .afterframe-close-icon {
+  transform: rotate(90deg);
+  stroke: var(--accent-cyan, #38bdf8);
+}
+
+/* Global Integration for all functional close & clear buttons */
+.details-panel-close-btn,
+.modal-close-btn,
+.lightbox-close-btn,
+.full-gallery-close-btn,
+.df-pref-close-btn,
+.radar-search-clear,
+.clear-input-btn,
+.slot-search-clear,
+.connections-search-clear,
+.search-clear-btn,
+.card-exit-btn {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.details-panel-close-btn svg,
+.modal-close-btn svg,
+.lightbox-close-btn svg,
+.full-gallery-close-btn svg,
+.df-pref-close-btn svg,
+.radar-search-clear svg,
+.clear-input-btn svg,
+.slot-search-clear svg,
+.connections-search-clear svg,
+.search-clear-btn svg,
+.card-exit-btn svg {
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.2s ease, color 0.2s ease !important;
+}
+
+.details-panel-close-btn:hover,
+.details-panel-close-btn:focus-visible,
+.modal-close-btn:hover,
+.modal-close-btn:focus-visible,
+.lightbox-close-btn:hover,
+.lightbox-close-btn:focus-visible,
+.full-gallery-close-btn:hover,
+.full-gallery-close-btn:focus-visible,
+.df-pref-close-btn:hover,
+.df-pref-close-btn:focus-visible,
+.radar-search-clear:hover,
+.radar-search-clear:focus-visible,
+.clear-input-btn:hover,
+.clear-input-btn:focus-visible,
+.slot-search-clear:hover,
+.slot-search-clear:focus-visible,
+.connections-search-clear:hover,
+.connections-search-clear:focus-visible,
+.search-clear-btn:hover,
+.search-clear-btn:focus-visible,
+.card-exit-btn:hover,
+.card-exit-btn:focus-visible {
+  color: var(--accent-cyan, #38bdf8) !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  background: rgba(56, 189, 248, 0.14) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25) !important;
+  outline: none !important;
+  transform: scale(1.08) translateY(-1px) !important;
+}
+
+.details-panel-close-btn:active,
+.modal-close-btn:active,
+.lightbox-close-btn:active,
+.full-gallery-close-btn:active {
+  transform: scale(0.95) !important;
+}
+
+.details-panel-close-btn:hover svg,
+.details-panel-close-btn:focus-visible svg,
+.modal-close-btn:hover svg,
+.modal-close-btn:focus-visible svg,
+.lightbox-close-btn:hover svg,
+.lightbox-close-btn:focus-visible svg,
+.full-gallery-close-btn:hover svg,
+.full-gallery-close-btn:focus-visible svg,
+.df-pref-close-btn:hover svg,
+.df-pref-close-btn:focus-visible svg,
+.radar-search-clear:hover svg,
+.radar-search-clear:focus-visible svg,
+.clear-input-btn:hover svg,
+.clear-input-btn:focus-visible svg,
+.slot-search-clear:hover svg,
+.slot-search-clear:focus-visible svg,
+.connections-search-clear:hover svg,
+.connections-search-clear:focus-visible svg,
+.search-clear-btn:hover svg,
+.search-clear-btn:focus-visible svg,
+.card-exit-btn:hover svg,
+.card-exit-btn:focus-visible svg {
+  transform: rotate(90deg) !important;
+  stroke: var(--accent-cyan, #38bdf8) !important;
+}
+
+/* Filter Chip Removal Button & Icon Animation */
+.pill-remove-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease !important;
+}
+
+.filter-pill:hover .pill-remove-x,
+.filter-pill:focus-visible .pill-remove-x {
+  transform: rotate(90deg);
+  color: var(--accent-cyan, #38bdf8) !important;
+}
+
+/* Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  .afterframe-close-svg,
+  .afterframe-close-icon,
+  .details-panel-close-btn svg,
+  .modal-close-btn svg,
+  .df-pref-close-btn svg,
+  .radar-search-clear svg,
+  .clear-input-btn svg,
+  .slot-search-clear svg,
+  .connections-search-clear svg,
+  .search-clear-btn svg,
+  .card-exit-btn svg,
+  .pill-remove-x,
+  .filter-pill:hover .pill-remove-x {
+    transform: none !important;
+    transition: none !important;
+  }
+}

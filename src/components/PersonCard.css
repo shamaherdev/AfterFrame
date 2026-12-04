@@ -1,0 +1,158 @@
+/* ==========================================================================
+   AfterFrame Person Card Component
+   Dark cinematic glass surface with restrained cyan accent & crisp typography
+   ========================================================================== */
+
+.person-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(18, 20, 26, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md, 12px);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.25s ease;
+  position: relative;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  isolation: isolate;
+  will-change: transform;
+}
+
+.person-card:hover,
+.person-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(22, 25, 33, 0.95);
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.7),
+              0 0 20px rgba(56, 189, 248, 0.15);
+}
+
+.person-card:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.person-portrait-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: #0d0e13;
+  overflow: hidden;
+  margin-bottom: -1px;
+}
+
+.person-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transform: scale(1);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.person-card:hover .person-portrait-img,
+.person-card:focus-visible .person-portrait-img {
+  transform: scale(1.035);
+}
+
+.person-portrait-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 60%,
+    rgba(14, 16, 22, 0.65) 85%,
+    rgba(18, 20, 26, 0.95) 100%
+  );
+  pointer-events: none;
+}
+
+.person-dept-tag {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(10, 12, 16, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.person-dept-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.8);
+}
+
+.person-dept-text {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.person-card-info {
+  padding: 0.75rem 0.85rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.person-card-name {
+  font-family: var(--font-display, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+.person-card:hover .person-card-name,
+.person-card:focus-visible .person-card-name {
+  color: #38bdf8;
+}
+
+.person-card-knownfor {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6875rem;
+  color: #a1a1aa;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+}
+
+@media (max-width: 480px) {
+  .person-card-name {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow-wrap: anywhere;
+  }
+}

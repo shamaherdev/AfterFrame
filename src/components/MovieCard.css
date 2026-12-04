@@ -1,0 +1,311 @@
+/* ==========================================================================
+   AfterFrame — MovieCard Styles
+   SONARA Visual Design: Poster-Led, Near-Black Surfaces, Restrained Accents
+   ========================================================================== */
+
+.sonara-movie-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(14, 15, 20, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal), background var(--transition-normal);
+  outline: none;
+  position: relative;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sonara-movie-card:hover {
+  background: rgba(22, 25, 36, 0.6);
+  border-color: rgba(56, 189, 248, 0.32);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.65), 0 0 16px -4px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.sonara-movie-card:focus-visible {
+  border-color: var(--accent-cyan);
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+/* 2:3 Media Frame */
+.card-media-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background: #0d0e13;
+  overflow: hidden;
+}
+
+.card-media-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 40%, rgba(7, 7, 9, 0.25) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  pointer-events: none;
+}
+
+.sonara-movie-card:hover .card-media-box::after {
+  opacity: 1;
+}
+
+.card-poster-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sonara-movie-card:hover .card-poster-art {
+  transform: scale(1.025);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sonara-movie-card,
+  .card-poster-art {
+    transition: none !important;
+  }
+  .sonara-movie-card:hover {
+    transform: none !important;
+  }
+  .sonara-movie-card:hover .card-poster-art {
+    transform: none !important;
+  }
+}
+
+/* Fallback Poster (No Artwork) */
+.card-poster-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0b0f;
+  padding: 1rem;
+}
+
+.fallback-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  background: rgba(18, 19, 23, 0.5);
+  padding: 0.75rem;
+}
+
+.fallback-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+.fallback-brand {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.fallback-label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  color: #71717a;
+  text-transform: uppercase;
+}
+
+/* Top Overlay: Genre tag & Bookmark */
+.card-top-overlay {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.card-genre-tag {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.5rem;
+  background: rgba(9, 10, 15, 0.6);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  color: #d4d4d8;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: auto;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.card-bookmark-btn {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: var(--radius-full);
+  background: rgba(9, 10, 15, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  color: #a1a1aa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  pointer-events: auto;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.card-bookmark-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(18, 19, 23, 0.85);
+}
+
+.card-bookmark-btn.is-bookmarked {
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan-border);
+  background: var(--accent-cyan-soft);
+}
+
+/* Bottom Rating Tag */
+.card-rating-tag {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(9, 10, 15, 0.65);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.card-rating-tag svg {
+  color: var(--accent-cyan);
+}
+
+/* Card Information Body */
+.card-info-body {
+  padding: 0.85rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  min-height: 2.3em;
+  transition: color var(--transition-fast);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sonara-movie-card:hover .card-title {
+  color: var(--accent-cyan);
+}
+
+.card-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: #71717a;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.card-meta-year {
+  color: #a1a1aa;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.card-meta-sep {
+  color: #3f3f46;
+  flex-shrink: 0;
+}
+
+.card-meta-genre {
+  color: #71717a;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-type-tag {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-full);
+  pointer-events: auto;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.card-type-tag.is-series {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.card-type-tag.is-film {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+

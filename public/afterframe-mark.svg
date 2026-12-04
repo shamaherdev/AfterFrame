@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" role="img" aria-label="AfterFrame Mark">
+  <!-- Architectural Cinema Aperture A Mark (Derived directly from Editorial Wordmark) -->
+  <path d="M 5 26 L 13.2 6 L 18.8 6 L 27 26 L 22.8 26 L 20.4 20 L 11.6 20 L 9.2 26 Z" fill="#FFFFFF" />
+  <polygon points="13.5,16.5 18.5,16.5 16,10" fill="#070709" />
+  
+  <!-- Precision Film Frame-Line Indicator in Restrained Sky Blue -->
+  <rect x="15" y="14" width="2" height="6" rx="1" fill="#38BDF8" />
+</svg>

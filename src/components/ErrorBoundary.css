@@ -1,0 +1,90 @@
+/* ==========================================================================
+   AfterFrame Error Boundary Component
+   Graceful fallback presentation ensuring users never see a black screen
+   ========================================================================== */
+
+.error-boundary-wrapper {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+}
+
+.error-boundary-card {
+  max-width: 38rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 3rem 2.5rem;
+  background: var(--bg-surface, #0f111a);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  border-radius: var(--radius-2xl, 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.8), 0 0 24px rgba(244, 63, 94, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.error-boundary-icon-box {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--status-rose, #f43f5e);
+}
+
+.error-boundary-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.error-boundary-title {
+  font-family: var(--font-display, inherit);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.error-boundary-desc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-muted, #94a3b8);
+  margin: 0;
+  max-width: 30rem;
+}
+
+.error-boundary-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .error-boundary-card {
+    padding: 2rem 1.5rem;
+  }
+  .error-boundary-title {
+    font-size: 1.25rem;
+  }
+  .error-boundary-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .error-boundary-actions button {
+    width: 100%;
+  }
+}
