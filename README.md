@@ -1,133 +1,114 @@
-# AfterFrame — Cinema Discovery Platform
+# AfterFrame 🎬
 
-> Every frame has a story.
+**Discover stories. Explore cinema. Find your next obsession.**
 
-AfterFrame is an editorial cinema-discovery web application designed for film enthusiasts. Built with React and Vite, powered by The Movie Database (TMDB) API, and styled with a cinematic dark editorial design system.
+AfterFrame is a cinematic movie discovery platform designed to help users explore movies, discover new films, and find their next watch through an immersive interface.
 
----
+🌐 **Live Website:** https://after-frame-alpha.vercel.app/
 
-## Visual Direction & Design Tokens
+## ✨ Features
 
-AfterFrame’s design system balances deep charcoal atmospheres with editorial elegance:
+- **Movie Discovery** – Explore movies and discover what's worth watching.
+- **Genre Exploration** – Browse films across different genres.
+- **Advanced Search & Filters** – Find movies using relevant filters.
+- **Surprise Me** – Discover movies based on your mood.
+- **Movie Face Off** – Compare movies.
+- **Double Feature Generator** – Find movie combinations for a movie night.
+- **Cinema Passport** – Explore cinema through curated discoveries.
+- **Release Radar** – Keep track of movie releases.
+- **People Discovery** – Explore actors, directors, and other film personalities.
+- **Movie Details** – View information about movies, including their cast and other details.
+- **Streaming Availability** – Explore streaming platform information where available.
 
-- **Primary Canvas / Background**: `#111418`
-- **Secondary Surfaces & Containers**: `#252B30` / `#1D2024`
-- **Primary Typography**: Warm Ivory (`#E8E1D5`)
-- **Secondary Typography**: Warm Cream (`#D5C4B4`) and Muted Stone (`#8E867B`)
-- **Heritage Amber Accent**: `#C18B48` (ratings, badges, accolades)
-- **Cinematic Noir Vermilion**: `#A64035` (primary CTAs, active indicators)
-- **Typography Pairing**: *Playfair Display* for editorial headings & titles; *Inter* for navigation, labels, and metadata.
-- **Architectural Framing**: 1px crisp hairlines, 4px corner radii, and reserved 2:3 cinematic poster ratios with fallback artwork handling.
+## 🛠️ Tech Stack
 
----
+| Technology | Purpose |
+|---|---|
+| React | Frontend library |
+| Vite | Development and build tool |
+| JavaScript | Application logic |
+| CSS | Styling and UI |
+| TMDB API | Movie and entertainment data |
+| Vercel | Deployment and serverless API proxy |
+| Git & GitHub | Version control |
 
-## Technology Stack
+## 🚀 Getting Started
 
-- **Frontend Core**: React 19 (`^19.2.8`), JavaScript (ES modules)
-- **Build Tool**: Vite 8 (`^8.2.0`)
-- **Styling**: Vanilla CSS with cohesive design tokens, CSS variables, and responsive layout grids
-- **API Integration**: Centralized TMDB client with serverless proxy
-- **Deployment Platform**: Vercel Serverless Functions (`api/tmdb.js`) & Vite Dev Server Proxy
+### Prerequisites
 
----
+- Node.js
+- npm
+- A TMDB API account and API credentials
 
-## Architecture Overview
+### Installation
 
-```
-movieSearchEngine/
-├── api/
-│   └── tmdb.js               # Vercel-compatible serverless proxy with path validation, watch/providers & token injection
-├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx              # Responsive header, routes navigation (Home, Explore, Genres, Watchlist), search
-│   │   ├── HeroSpotlight.jsx       # Featured movie hero with real backdrop, genres, rating, and actions
-│   │   ├── MovieCollection.jsx     # Horizontal carousel collection with smooth scroll controls and View All routing
-│   │   ├── ExploreView.jsx         # Dedicated discovery grid with real TMDB keyword search, genre/year/rating filters & sorting
-│   │   ├── GenreDiscoveryView.jsx  # Genre browsing with TMDB genre list, sorting, and pagination
-│   │   ├── CategoryView.jsx        # Dedicated category pages (Trending, Latest Releases, In Theatres, Upcoming, Popular, Top Rated)
-│   │   ├── Footer.jsx              # Directory, design philosophy, and required TMDB attribution
-│   │   ├── TrailerModal.jsx        # Movie-specific YouTube trailer playback modal with buffering state & fallback
-│   │   ├── MovieDetailsModal.jsx   # Full-screen cinematic dossier with progressive loading & Where to Watch streaming providers
-│   │   ├── LoadingSkeleton.jsx     # Shimmer skeleton loader for hero and collections
-│   │   └── ErrorState.jsx          # Accessible retry state for network or API errors
-│   ├── services/
-│   │   └── tmdb.js                 # Centralized TMDB client with caching, deduplication & latest release queries
-│   ├── utils/
-│   │   ├── date.js                 # Shared MM-DD-YYYY date presentation formatting utility
-│   │   ├── genres.js               # Official TMDB genre mapping and helpers
-│   │   ├── tmdbImages.js           # TMDB image size helpers, SVG poster fallbacks, and formatters
-│   │   └── trailer.js              # Movie-specific trailer selection priority logic
-│   ├── App.css                     # Page-level layout structure and responsive spacing
-│   ├── App.jsx                     # Application root and routing orchestrator (Home, Explore, Genres, Categories, Watchlist)
-│   ├── MovieCard.jsx               # Reusable 2:3 poster card with rating, genres, MM-DD-YYYY dates, and watchlist toggle
-│   ├── index.css                   # Global design tokens, typography, hairlines, and resets
-│   └── main.jsx                    # React entry point
-├── .env.example                    # Template for required environment variables
-├── vercel.json                     # Vercel serverless proxy route mapping & SPA fallback
-└── vite.config.js                  # Vite configuration with integrated dev server proxy & keepAlive agent
-```
+1. Clone the repository:
 
----
+   ```bash
+   git clone https://github.com/shamaherdev/AfterFrame.git
+   ```
 
-## TMDB Integration & Security
+2. Navigate to the project directory:
 
-1. **Zero Secret Leaks**: Bearer tokens and API keys are strictly accessed on the server side (`api/tmdb.js` in production, or Node middleware in `vite.config.js` during local development). Credentials are never bundled into client-side code, exposed in `VITE_*` variables, or stored in public repositories.
-2. **Strict Route Whitelist**: The proxy permits only approved TMDB endpoints (such as `/trending/movie/*`, `/movie/*`, `/search/movie`, and `/genre/movie/list`).
-3. **Parameter Sanitization**: Query parameters (`page`, `query`, `language`) are sanitized and validated against upstream manipulation.
-4. **No Fabricated Fallbacks**: Real responses from TMDB are used throughout. When network connectivity or credentials are unavailable, clear user-facing error states with retry actions are rendered instead of silent fake movie catalogues.
+   ```bash
+   cd AfterFrame
+   ```
 
----
+3. Install dependencies:
 
-## Local Development Setup
+   ```bash
+   npm install
+   ```
 
-### 1. Prerequisites
-- Node.js 18+ (tested on Node v22)
-- npm or yarn
+4. Create a `.env.local` file in the project root and add your TMDB credentials:
 
-### 2. Installation
-```bash
-# Clone the repository
-git clone <repo-url>
-cd movieSearchEngine
+   ```env
+   TMDB_READ_ACCESS_TOKEN=your_tmdb_read_access_token
+   TMDB_API_KEY=your_tmdb_api_key
+   ```
 
-# Install dependencies
-npm install
-```
+   Replace the placeholders with your own credentials. Never commit your environment file or expose your API credentials publicly.
 
-### 3. Environment Configuration
-Create a `.env.local` file in the project root:
-```bash
-cp .env.example .env.local
-```
+5. Start the development server:
 
-Add your TMDB credentials to `.env.local`:
-```env
-TMDB_READ_ACCESS_TOKEN=your_tmdb_read_access_token_here
-```
-*(Obtain a free TMDB Read Access Token from [TMDB API Settings](https://www.themoviedb.org/settings/api). Alternatively, `TMDB_API_KEY` v3 keys are also supported.)*
+   ```bash
+   npm run dev
+   ```
 
-### 4. Running the Development Server
-```bash
-npm run dev
-```
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+6. Open the local URL shown in your terminal.
 
-### 5. Running Lint & Production Build
-```bash
-# Run ESLint checks
-npm run lint
+## 📦 Available Scripts
 
-# Build production bundle
-npm run build
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates a production build |
+| `npm run preview` | Previews the production build locally |
 
-# Preview production build locally
-npm run preview
-```
+## 🌐 Deployment
 
----
+AfterFrame is deployed using **Vercel**.
 
-## Attribution & Disclaimers
+The project uses a serverless API proxy to communicate with TMDB, keeping API credentials on the server rather than exposing them in frontend code.
+
+Configure the following environment variables in your Vercel project settings:
+
+- `TMDB_READ_ACCESS_TOKEN`
+- `TMDB_API_KEY`
+
+## 🎞️ Data & Attribution
+
+Movie-related data is provided by [The Movie Database (TMDB)](https://www.themoviedb.org/).
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
-All film posters, backdrop artwork, and synopses are provided courtesy of [The Movie Database (TMDB)](https://www.themoviedb.org/).
+## 👨‍💻 Author
+
+**Sham Aher**
+
+- GitHub: [@shamaherdev](https://github.com/shamaherdev)
+- Project: [AfterFrame](https://github.com/shamaherdev/AfterFrame)
+
+---
+
+*Made with curiosity and a love for cinema.*
